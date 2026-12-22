@@ -1,0 +1,31 @@
+/*
+ * Vuetify 4 adapter: what theme options in vuetify.js cannot express.
+ * Import tokens.css and this file after 'vuetify/styles'. Unlayered rules beat Vuetify's layers.
+ */
+:root {
+  --v-font-body: var(--io-font-sans);
+  --v-font-heading: var(--io-font-sans);
+}
+
+/* Vuetify: md = 4px, lg = 8px. The system: controls 6px, cards --io-radius-card. */
+.v-btn.rounded-md,
+.v-field.rounded-md { border-radius: var(--io-radius-control); }
+.v-card.rounded-lg,
+.v-alert.rounded-lg,
+.v-sheet.rounded-lg { border-radius: var(--io-radius-card); }
+
+.v-btn.text-uppercase { letter-spacing: 0.05em; }
+
+/* Vuetify only tints a focused button by 12 %. */
+.v-btn:focus-visible {
+  outline: 2px solid rgb(var(--v-theme-primary));
+  outline-offset: 2px;
+}
+
+/* Idle field borders are 38 % on-surface (2.4:1); WCAG 1.4.11 wants 3:1. */
+.v-field--variant-outlined:not(:hover, .v-field--focused, .v-field--error, .v-field--disabled) .v-field__outline {
+  --v-field-border-opacity: 0.55;
+}
+
+/* Vuetify draws the on track at 60 %, which reads as switched off. */
+.v-switch .v-selection-control--dirty .v-switch__track { opacity: 1; }

@@ -1,0 +1,95 @@
+/* IOLab components for pages without a UI framework. Needs tokens.css. */
+
+.io-btn, .io-input, .io-card, .io-alert { box-sizing: border-box; }
+
+/* ── Button ───────────────────────────────────────────────── */
+.io-btn {
+  --_bg: var(--io-primary);
+  --_fg: var(--io-on-primary);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 0 18px;
+  border: 1px solid transparent; border-radius: var(--io-radius-control);
+  background: var(--_bg); color: var(--_fg);
+  font: 700 var(--io-text-label) / 1.2 var(--io-font-sans);
+  letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none;
+  cursor: pointer; transition: background-color 0.15s;
+}
+/* Mixing towards the text colour stays visible on white (dark-theme primary). */
+.io-btn:hover { background: color-mix(in srgb, var(--_bg) 88%, var(--_fg)); }
+.io-btn:active { background: color-mix(in srgb, var(--_bg) 80%, var(--_fg)); }
+.io-btn--secondary { --_bg: var(--io-secondary); --_fg: var(--io-on-secondary); }
+.io-btn--tertiary { --_bg: var(--io-tertiary); --_fg: var(--io-on-tertiary); }
+.io-btn--error { --_bg: var(--io-error); --_fg: var(--io-on-error); }
+.io-btn--outlined, .io-btn--text { --_fg: var(--io-primary); background: transparent; }
+.io-btn--outlined { border-color: var(--io-outline); }
+.io-btn--text { padding: 0 12px; }
+.io-btn--outlined:hover, .io-btn--text:hover { background: color-mix(in srgb, var(--io-primary) 8%, transparent); }
+.io-btn--outlined:active, .io-btn--text:active { background: color-mix(in srgb, var(--io-primary) 14%, transparent); }
+.io-btn--sm { min-height: 32px; padding: 0 14px; }
+.io-btn--icon { width: 40px; padding: 0; border-radius: 50%; }
+.io-btn:disabled, .io-btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+
+.io-btn:focus-visible, .io-link:focus-visible {
+  outline: 2px solid var(--io-primary); outline-offset: 2px;
+}
+
+.io-link { color: var(--io-primary); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Form field ───────────────────────────────────────────── */
+.io-field { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 200px; }
+.io-field > label { font: 700 var(--io-text-label) / 1.2 var(--io-font-sans); color: var(--io-on-surface-muted); }
+.io-input {
+  width: 100%; min-height: 44px; padding: 10px 14px;
+  border: 1px solid var(--io-outline); border-radius: var(--io-radius-control);
+  background: var(--io-surface-container-lowest); color: var(--io-on-surface);
+  font: 400 var(--io-text-body) / 1.4 var(--io-font-sans);
+}
+.io-input:hover { border-color: var(--io-on-surface); }
+.io-input:focus-visible { outline: 2px solid var(--io-primary); outline-offset: -1px; border-color: var(--io-primary); }
+.io-input:disabled { opacity: 0.45; cursor: not-allowed; }
+.io-input[aria-invalid="true"] { border-color: var(--io-error); box-shadow: 0 0 0 1px var(--io-error); }
+.io-help { font-size: var(--io-text-label); color: var(--io-on-surface-muted); }
+.io-input[aria-invalid="true"] ~ .io-help { color: var(--io-error); }
+
+/* ── Chip ─────────────────────────────────────────────────── */
+.io-chip {
+  --_c: var(--io-secondary);
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 26px; padding: 0 11px; border-radius: var(--io-radius-pill);
+  background: color-mix(in srgb, var(--_c) 12%, transparent); color: var(--_c);
+  font: 600 var(--io-text-label) / 1.2 var(--io-font-sans);
+}
+.io-chip--primary { --_c: var(--io-primary); }
+.io-chip--tertiary { --_c: var(--io-tertiary-text); }
+.io-chip--success { --_c: var(--io-success); }
+.io-chip--info { --_c: var(--io-info); }
+.io-chip--warning { --_c: var(--io-warning); }
+.io-chip--error { --_c: var(--io-error); }
+
+/* ── Card ─────────────────────────────────────────────────── */
+.io-card {
+  display: flex; flex-direction: column; gap: 8px; padding: 24px;
+  border: 1px solid var(--io-outline-variant); border-radius: var(--io-radius-card);
+  background: var(--io-surface); color: var(--io-on-surface);
+}
+.io-card__eyebrow {
+  font-size: var(--io-text-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--io-on-surface-muted);
+}
+.io-card__title { font-size: var(--io-text-body-lg); font-weight: 800; line-height: var(--io-leading-tight); }
+.io-card__body { font-size: var(--io-text-body-sm); line-height: var(--io-leading-body); color: var(--io-on-surface-muted); }
+.io-card__actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+/* ── Alert ────────────────────────────────────────────────── */
+.io-alert {
+  display: flex; gap: 12px; padding: 14px 16px; border-radius: var(--io-radius-card);
+  background: var(--io-info-container); color: var(--io-on-info-container);
+  font-size: var(--io-text-body-sm); line-height: var(--io-leading-body);
+}
+.io-alert--success { background: var(--io-success-container); color: var(--io-on-success-container); }
+.io-alert--warning { background: var(--io-warning-container); color: var(--io-on-warning-container); }
+.io-alert--error { background: var(--io-error-container); color: var(--io-on-error-container); }
+
+@media (prefers-reduced-motion: reduce) {
+  .io-btn { transition: none; }
+}

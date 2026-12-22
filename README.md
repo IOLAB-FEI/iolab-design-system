@@ -1,60 +1,42 @@
 # IoLab Design System
 
-Statický design system + logo set pre [iolab.sk](https://iolab.sk).
+Design system a logo set pre [iolab.sk](https://iolab.sk) a aplikácie IOLab.
+
+**Živá verzia:** https://iolab-fei.github.io/iolab-design-system/ (GitHub Pages z `main`).
 
 ## Obsah
 
-- **`design-system.html`** — kompletný design system: farebné tokeny, surface tiers, typografia, komponenty (tlačidlá, inputy, chips, karty, alerty), demo appka, sťahovateľný Vuetify 3 config.
-- **`logo.html`** — logo set s 6 variantami (Base, Full, Horizontálny, Tričko 1/2 riadky, Favicon), 4 farebnými podkladmi, exportom do SVG (jednotlivo aj batch) a PNG v rôznych veľkostiach (512–6000 px).
-- **`index.html`** — landing page s odkazmi na obe stránky.
+| Súbor | Čo to je |
+|---|---|
+| `tokens.css` | **Jediný zdroj hodnôt** (farby light/dark, písmo, rádiusy) ako CSS premenné `--io-*`. |
+| `components.css` | Komponenty pre stránky bez frameworku (`.io-btn`, `.io-input`, `.io-chip`, `.io-card`, `.io-alert`). |
+| `adapters/` | Vuetify 4 a Tailwind 3 / 4. Návod: [`adapters/README.md`](adapters/README.md). |
+| `examples/` | Ukážky Vuetify 4, Tailwind 3 a Tailwind 4. |
+| `design-system.html` | Manuál: tokeny, typografia, komponenty, pravidlá prístupnosti. |
+| `logo.html` | Logo set s exportom do SVG a PNG. |
+| `artifact/` | Obsah súkromného Claude artefaktu (tokeny a CSS sú generované). |
+| `AUDIT.md` | Čo bolo opravené a čo čaká na rozhodnutie. |
+| `tools/build.mjs` | Generuje adaptéry z `tokens.css` a kontroluje kontrast (WCAG). |
 
-Oba dokumenty sú **plne self-contained** — jediná externá závislosť je Google Fonts CDN (DM Sans + DM Mono). Žiadny build step, žiadne npm, žiadne frameworky. Stačí otvoriť v prehliadači alebo nahrať na webserver.
+## Zmena hodnoty
 
-## Live verzia
+1. Uprav `tokens.css`.
+2. `node tools/build.mjs` (vygeneruje adaptéry; pri nedostatočnom kontraste skončí chybou).
+3. `node tools/build.mjs --check` overí, že adaptéry sedia so zdrojom.
 
-Po zapnutí GitHub Pages bude dostupné na:
-
-```
-https://jakubmatisak.github.io/iolab-design-system/
-```
-
-Settings → Pages → Source: `Deploy from a branch` → `main` / `root`.
+Súbory v `adapters/` okrem `vuetify.css` a `README.md` sú generované, neupravuj ich ručne. Rovnako `artifact/tokens.json` a `artifact/components/bundle.css`.
 
 ## Lokálny vývoj
 
 ```bash
-git clone https://github.com/jakubmatisak/iolab-design-system.git
-cd iolab-design-system
-python3 -m http.server 8000
-# otvor http://localhost:8000
+python -m http.server 8000
 ```
 
-## Vuetify 3 integrácia
+Ukážky v `examples/` potrebujú HTTP server (ES moduly). Na Windows môže Python posielať `.js` ako `text/plain`; vtedy použi iný statický server.
 
-V design systeme nájdeš tlačidlo **„Stiahnuť config"** ktoré ti stiahne `vuetify.js` súbor — paste ho do `plugins/vuetify.js` v tvojej Vue/Nuxt appke a máš kompletné Material 3 theming s IoLab farbami (navy primary, cyan tertiary), light + dark theme, defaults pre VBtn, VCard, VTextField, VChip, atď.
+## Podpora prehliadačov
 
-## Farebné role
-
-| Token | Light | Dark |
-|---|---|---|
-| `primary` | `#1e2a4a` navy | `#fefefe` |
-| `secondary` | `#475569` slate | `#dae2fd` |
-| `tertiary` | `#86dad3` cyan | `#8fe3dc` |
-| `error` | `#ba1a1a` | `#ffb4ab` |
-| `warning` | `#a05f0c` | `#ffc88c` |
-| `info` | `#3b6bd0` | `#b0c6ff` |
-| `success` | `#3fa888` | `#82d4b7` |
-
-## Logo varianty
-
-- **A · Base** — len ikona (io · LAB stack)
-- **B · Full** — ikona + text "IoLab" + tagline
-- **C · Horizontálny** — ikona vedľa textu
-- **D₁ · Tričko 1 riadok** — pre printovanie, kompaktné
-- **D₂ · Tričko 2 riadky** — s rozvinutým taglinom
-- **Favicon** — štvorcový crop
-
-Všetky varianty exportovateľné v 4 farebných variantoch (cream, white, ink dark, cyan).
+Témy stoja na `light-dark()`: Chrome/Edge 123, Firefox 120, Safari 17.5 a novšie.
 
 ## License
 

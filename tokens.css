@@ -1,0 +1,111 @@
+/*
+ * IOLab design tokens — the only place where values are written.
+ * After editing run `node tools/build.mjs`: it rebuilds adapters/ and checks contrast.
+ *
+ * Every colour is light-dark(light, dark) and follows the element's `color-scheme`:
+ *   default / data-theme="light"  → light
+ *   data-theme="dark"             → dark
+ *   data-theme="auto"             → follows the operating system
+ * Needs Chrome/Edge 123, Firefox 120, Safari 17.5.
+ */
+
+/* No default color-scheme on purpose: it would override the one Vuetify sets. */
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"]  { color-scheme: dark; }
+[data-theme="auto"]  { color-scheme: light dark; }
+
+:root {
+  /* ── Surfaces ─────────────────────────────────────────────── */
+  --io-background: light-dark(#efeeeb, #0a1326);                /* page */
+  --io-surface: light-dark(#faf9f6, #131b2f);                   /* cards, bars, dialogs */
+  --io-surface-dim: light-dark(#dbdad7, #0a1326);
+  --io-surface-bright: light-dark(#faf9f6, #31394e);
+  --io-surface-container-lowest: light-dark(#ffffff, #050d21);  /* inputs */
+  --io-surface-container-low: light-dark(#f4f3f1, #171f33);
+  --io-surface-container: light-dark(#efeeeb, #1b2338);
+  --io-surface-container-high: light-dark(#e9e8e5, #222a3e);
+  --io-surface-container-highest: light-dark(#e3e2e0, #2c3449);
+  --io-inverse-surface: light-dark(#2c3449, #e3e2e0);           /* tooltips, toasts */
+  --io-inverse-on-surface: light-dark(#faf9f6, #131b2f);
+
+  /* ── Text and lines ───────────────────────────────────────── */
+  --io-on-surface: light-dark(#131b2f, #fefefe);
+  --io-on-surface-muted: light-dark(#45474c, #c6c6cc);          /* secondary text */
+  --io-outline: light-dark(#76777d, #909096);                   /* control borders, never text */
+  --io-outline-variant: light-dark(#c6c6cc, #45474c);           /* decorative dividers only */
+
+  /* ── Roles ────────────────────────────────────────────────── */
+  --io-primary: light-dark(#1e2a4a, #fefefe);
+  --io-on-primary: light-dark(#ffffff, #283045);
+  --io-primary-container: light-dark(#dae2fd, #3e465c);
+  --io-on-primary-container: light-dark(#131b2f, #dae2fd);
+
+  --io-secondary: light-dark(#475569, #dae2fd);
+  --io-on-secondary: light-dark(#ffffff, #1d3340);
+  --io-secondary-container: light-dark(#cee6f7, #344957);
+  --io-on-secondary-container: light-dark(#061e2a, #cee6f7);
+
+  /* Brand cyan: fills and decoration only. For cyan-coloured text or icons use tertiary-text. */
+  --io-tertiary: light-dark(#86dad3, #8fe3dc);
+  --io-on-tertiary: light-dark(#1e2a4a, #131b2f);
+  --io-tertiary-container: light-dark(#c8efeb, #17504c);
+  --io-on-tertiary-container: light-dark(#00201e, #c8efeb);
+  --io-tertiary-text: light-dark(#0d635d, #8fe3dc);
+
+  --io-error: light-dark(#ba1a1a, #ffb4ab);
+  --io-on-error: light-dark(#ffffff, #690005);
+  --io-error-container: light-dark(#ffdad6, #93000a);
+  --io-on-error-container: light-dark(#410002, #ffdad6);
+
+  --io-warning: light-dark(#7d4a00, #ffc88c);
+  --io-on-warning: light-dark(#ffffff, #3d2900);
+  --io-warning-container: light-dark(#ffe0b8, #5c3f00);
+  --io-on-warning-container: light-dark(#2b1700, #ffe0b8);
+
+  --io-info: light-dark(#2b529f, #b0c6ff);
+  --io-on-info: light-dark(#ffffff, #00255a);
+  --io-info-container: light-dark(#dde7ff, #013884);
+  --io-on-info-container: light-dark(#001a40, #dde7ff);
+
+  --io-success: light-dark(#17614b, #82d4b7);
+  --io-on-success: light-dark(#ffffff, #003828);
+  --io-success-container: light-dark(#bff1de, #005138);
+  --io-on-success-container: light-dark(#002117, #bff1de);
+
+  /* Same in both themes (Material "fixed" roles). */
+  --io-primary-fixed: #dae2fd;
+  --io-primary-fixed-dim: #bec6e0;
+  --io-on-primary-fixed: #131b2f;
+  --io-on-primary-fixed-variant: #3e465c;
+  --io-secondary-fixed: #cee6f7;
+  --io-secondary-fixed-dim: #b3cada;
+  --io-on-secondary-fixed: #061e2a;
+  --io-on-secondary-fixed-variant: #344957;
+  --io-tertiary-fixed: #c8efeb;
+  --io-tertiary-fixed-dim: #86dad3;
+  --io-on-tertiary-fixed: #00201e;
+  --io-on-tertiary-fixed-variant: #17504c;
+
+  /* ── Type ─────────────────────────────────────────────────── */
+  --io-font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --io-font-mono: 'DM Mono', ui-monospace, Menlo, Consolas, monospace;
+  --io-text-label: 0.75rem;      /* 12px, smallest allowed */
+  --io-text-body-sm: 0.8125rem;  /* 13px */
+  --io-text-body: 0.875rem;      /* 14px */
+  --io-text-body-lg: 1rem;       /* 16px */
+  --io-text-title: 1.25rem;      /* 20px */
+  --io-text-headline: clamp(1.5rem, 1.1rem + 1.7vw, 2rem);
+  --io-text-display: clamp(2.25rem, 1.5rem + 3vw, 3rem);
+  --io-leading-tight: 1.15;
+  --io-leading-body: 1.55;
+
+  /* ── Shape and depth (spacing is a 4px grid) ──────────────── */
+  --io-radius-sm: 4px;
+  --io-radius-md: 6px;
+  --io-radius-lg: 8px;
+  --io-radius-xl: 12px;
+  --io-radius-pill: 999px;
+  --io-radius-control: var(--io-radius-md);  /* buttons, inputs */
+  --io-radius-card: var(--io-radius-lg);     /* cards, dialogs, alerts */
+  --io-shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.18);
+}

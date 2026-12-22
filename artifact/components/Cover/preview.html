@@ -1,0 +1,38 @@
+<!-- @dsCard height=288 -->
+<!DOCTYPE html>
+<html lang="sk"><head><meta charset="utf-8"><title>IOLab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&display=swap">
+<style>
+body{margin:0;position:relative;width:960px;height:288px;overflow:hidden;background:var(--io-background);color:var(--io-on-surface);font-family:var(--io-font-sans)}
+svg{position:absolute;inset:0}
+.pr{fill:var(--io-primary)} .se{fill:var(--io-secondary)} .cy{fill:var(--io-tertiary)} .gr{fill:var(--io-background)}
+.r{rx:var(--io-radius-sm)}
+.name{position:absolute;left:32px;bottom:56px;font-weight:900;font-size:120px;line-height:.95;letter-spacing:-4px}
+.tag{position:absolute;left:36px;bottom:28px;width:400px;font-size:14px;color:var(--io-on-surface-muted)}
+</style></head><body>
+<!--
+blocks: io-primary 240x288, io-tertiary 240x144, io-secondary 240x144
+arrangement: one tall slab with two stacked satellites, flush to the right edge
+pattern: literal motif. The rising bars of the logo drawn as a sampled step response, because IOLab is a control-engineering laboratory
+scales: pitch 40 and bar 24 on the 4px grid, corners io-radius-sm
+-->
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+  <rect class="pr" x="480" y="0" width="240" height="288"/>
+  <rect class="cy" x="720" y="0" width="240" height="144"/>
+  <rect class="se" x="720" y="144" width="240" height="144"/>
+  <rect class="cy r" x="488" y="248" width="24" height="40"/>
+  <rect class="cy r" x="528" y="184" width="24" height="104"/>
+  <rect class="cy r" x="568" y="120" width="24" height="168"/>
+  <rect class="cy r" x="608" y="88" width="24" height="200"/>
+  <rect class="cy r" x="648" y="104" width="24" height="184"/>
+  <rect class="cy r" x="688" y="136" width="24" height="152"/>
+  <rect class="gr r" x="728" y="164" width="24" height="124"/>
+  <rect class="gr r" x="768" y="160" width="24" height="128"/>
+  <rect class="gr r" x="808" y="152" width="24" height="136"/>
+  <rect class="gr r" x="848" y="152" width="24" height="136"/>
+  <rect class="gr r" x="888" y="156" width="24" height="132"/>
+  <rect class="gr r" x="928" y="156" width="24" height="132"/>
+</svg>
+<div class="name">IOLab</div>
+<div class="tag">Interaktívne Online Laboratórium, FEI STU</div>
+</body></html>
