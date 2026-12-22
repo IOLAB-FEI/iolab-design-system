@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IOLab — ukážka Vuetify 4</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vuetify@4.4.1/dist/vuetify.min.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../adapters/vuetify.css">
+<script type="importmap">
+{ "imports": {
+  "vue": "https://cdn.jsdelivr.net/npm/vue@3.5.48/dist/vue.esm-browser.prod.js",
+  "vuetify": "https://cdn.jsdelivr.net/npm/vuetify@4.4.1/dist/vuetify.esm.js"
+} }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+import { createApp, ref } from 'vue';
+import { createVuetify, useTheme } from 'vuetify';
+import { iolabVuetify } from '../adapters/vuetify.js';
+
+const App = {
+  setup() {
+    const theme = useTheme();
+    const toggle = () => theme.change(theme.global.current.value.dark ? 'light' : 'dark');
+    return { toggle, name: ref('Kalman filter — krok 3'), on: ref(true), roles: ['primary', 'secondary', 'success', 'info', 'warning', 'error'] };
+  },
+  template: `
+  <v-app>
+    <v-app-bar flat border>
+      <v-app-bar-title>IOLab · Vuetify 4</v-app-bar-title>
+      <v-btn id="toggle" variant="outlined" class="me-4" @click="toggle">Téma</v-btn>
+    </v-app-bar>
+    <v-main>
+      <v-container max-width="900">
+        <div class="d-flex flex-wrap ga-2 mb-4">
+          <v-btn>Primary</v-btn>
+          <v-btn variant="outlined">Outlined</v-btn>
+          <v-btn variant="text">Text</v-btn>
+          <v-btn color="tertiary">Tertiary</v-btn>
+          <v-btn color="error">Vymazať</v-btn>
+          <v-btn disabled>Disabled</v-btn>
+        </div>
+        <div class="d-flex flex-wrap ga-2 mb-4">
+          <v-chip v-for="r in roles" :key="r" :color="r">{{ r }}</v-chip>
+        </div>
+        <v-card class="mb-4">
+          <v-card-item>
+            <v-card-subtitle>01 · Riadenie</v-card-subtitle>
+            <v-card-title>Inverzné kyvadlo</v-card-title>
+          </v-card-item>
+          <v-card-text class="text-medium-emphasis">Klasický experiment stabilizácie — LQR vs MPC porovnanie.</v-card-text>
+          <v-card-actions><v-btn>Spustiť</v-btn><v-btn variant="text">Detail</v-btn></v-card-actions>
+        </v-card>
+        <v-text-field v-model="name" label="Názov experimentu" />
+        <v-text-field label="Trvanie (min)" model-value="-3" error-messages="Zadaj kladné číslo." />
+        <v-switch v-model="on" label="Verejný model" />
+        <v-alert v-for="r in ['info','success','warning','error']" :key="r" :type="r" :icon="false" class="mb-2" :text="'Alert ' + r" />
+      </v-container>
+    </v-main>
+  </v-app>`,
+};
+
+createApp(App).use(createVuetify(iolabVuetify)).mount('#app');
+</script>
+</body>
+</html>

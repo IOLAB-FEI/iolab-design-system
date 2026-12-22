@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="sk" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IOLab — ukážka Tailwind 4</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<script type="module">
+  // The browser build cannot @import a local file, so the adapter is inlined before Tailwind starts.
+  const style = document.createElement('style');
+  style.type = 'text/tailwindcss';
+  style.textContent = '@import "tailwindcss";\n' + await (await fetch('../adapters/tailwind.css')).text();
+  document.head.append(style);
+  await import('https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5');
+</script>
+</head>
+<body class="bg-background text-on-surface font-sans min-h-screen p-8">
+  <div class="max-w-3xl mx-auto space-y-4">
+    <div class="flex items-center justify-between">
+      <h1 class="text-2xl font-black">IOLab · Tailwind 4</h1>
+      <button id="toggle" class="rounded-md border border-outline px-4 h-10 text-xs font-bold uppercase">Téma</button>
+    </div>
+    <button class="rounded-md bg-primary text-on-primary px-4 h-10 text-xs font-bold uppercase">Primary</button>
+    <span class="rounded-pill bg-success/12 text-success px-3 py-1 text-xs font-semibold">success</span>
+    <div class="bg-surface border border-outline-variant rounded-lg p-6">
+      <div class="font-extrabold">Inverzné kyvadlo</div>
+      <p class="text-sm text-on-surface-muted">Klasický experiment stabilizácie.</p>
+    </div>
+  </div>
+  <script>
+    document.getElementById('toggle').onclick = () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    };
+  </script>
+</body>
+</html>

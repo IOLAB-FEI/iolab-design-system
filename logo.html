@@ -10,7 +10,7 @@
   *{margin:0;padding:0;box-sizing:border-box}
   :root{
     --bg:#ffffff; --bg2:#f7f4ec;
-    --ink:#1e2a4a; --ink2:#6b6c7a; --ink3:#a0a4b4;
+    --ink:#1e2a4a; --ink2:#6b6c7a; --ink3:#6b6c7a;
     --cyan:#86dad3; --cream:#f5f1e8;
     --border:#e8e3d5;
   }
@@ -470,6 +470,22 @@ function buildSVG({ variant=state.variant, bg=state.bg, includeBg=true, crop=sta
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vbStr}" width="${round(vb.w*4)}" height="${round(vb.h*4)}" fill="none">${fontStyle}${bgRect}${v.inner}</svg>`;
 }
 
+// An SVG drawn as an image cannot fetch anything, so the font has to travel inside it.
+async function embedFont(svg){
+  const text = [...svg.matchAll(/<text[^>]*>([^<]*)</g)].map(m => m[1]).join('');
+  const url = 'https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,600;9..40,700;9..40,900&text='
+    + encodeURIComponent([...new Set(text)].join(''));
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('font css ' + res.status);
+  let css = await res.text();
+  for (const [, file] of [...css.matchAll(/url\((https:[^)]+)\)/g)]) {
+    const blob = await (await fetch(file)).blob();
+    const data = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(blob); });
+    css = css.replace(file, data);
+  }
+  return svg.replace(/@import url\('[^']*'\);/, () => css);
+}
+
 // ─────────────────────────────────────────────────────────────────────
 // Rendering
 // ─────────────────────────────────────────────────────────────────────
@@ -592,10 +608,11 @@ function download(blob, filename){
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-document.getElementById('dlSVG').addEventListener('click', () => {
+document.getElementById('dlSVG').addEventListener('click', async () => {
   // Transparent SVG (no bg rect) unless favicon (favicon has its own)
   const includeBg = variants[state.variant].favicon ? true : false;
-  const svg = buildSVG({ includeBg });
+  const plain = buildSVG({ includeBg });
+  const svg = await embedFont(plain).catch(() => plain); // offline: keep the @import version
   const blob = new Blob([svg], { type:'image/svg+xml;charset=utf-8' });
   download(blob, `iolab-${state.variant}-${state.bg}-${state.crop}.svg`);
 });
@@ -606,7 +623,8 @@ document.getElementById('dlAllSVG').addEventListener('click', async () => {
   btn.textContent = '...';
   const includeBg = variants[state.variant].favicon ? true : false;
   for (const bg of ['cream','white','ink','cyan']) {
-    const svg = buildSVG({ bg, includeBg });
+    const plain = buildSVG({ bg, includeBg });
+    const svg = await embedFont(plain).catch(() => plain);
     const blob = new Blob([svg], { type:'image/svg+xml;charset=utf-8' });
     download(blob, `iolab-${state.variant}-${bg}-${state.crop}.svg`);
     await new Promise(r => setTimeout(r, 250));
@@ -617,7 +635,7 @@ document.getElementById('dlAllSVG').addEventListener('click', async () => {
 
 async function exportPNG(targetWidth){
   const isFavicon = variants[state.variant].favicon;
-  const svg = buildSVG({ includeBg:true });
+  const svg = await embedFont(buildSVG({ includeBg:true }));
   const blob = new Blob([svg], { type:'image/svg+xml;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const img = new Image();

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="sk" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IOLab — ukážka Tailwind 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="tailwind.out.css">
+</head>
+<body class="bg-background text-on-surface font-sans min-h-screen p-8">
+  <!-- Rebuild tailwind.out.css: npx tailwindcss@3 -c examples/tailwind.config.cjs -i examples/tailwind.input.css -o examples/tailwind.out.css -->
+  <div class="max-w-3xl mx-auto space-y-4">
+    <div class="flex items-center justify-between">
+      <h1 class="text-2xl font-black">IOLab · Tailwind 3</h1>
+      <button id="toggle" class="rounded-md border border-outline px-4 h-10 text-xs font-bold uppercase focus-visible:outline-2 focus-visible:outline-primary">Téma</button>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <button class="rounded-md bg-primary text-on-primary px-4 h-10 text-xs font-bold uppercase">Primary</button>
+      <button class="rounded-md bg-tertiary text-on-tertiary px-4 h-10 text-xs font-bold uppercase">Tertiary</button>
+      <button class="rounded-md bg-error text-on-error px-4 h-10 text-xs font-bold uppercase">Vymazať</button>
+    </div>
+    <div class="flex flex-wrap gap-2 text-xs font-semibold">
+      <span class="rounded-pill bg-primary/[.12] text-primary px-3 py-1">primary</span>
+      <span class="rounded-pill bg-success/[.12] text-success px-3 py-1">success</span>
+      <span class="rounded-pill bg-info/[.12] text-info px-3 py-1">info</span>
+      <span class="rounded-pill bg-warning/[.12] text-warning px-3 py-1">warning</span>
+      <span class="rounded-pill bg-error/[.12] text-error px-3 py-1">error</span>
+      <span class="rounded-pill bg-tertiary-text/[.12] text-tertiary-text px-3 py-1">tertiary</span>
+    </div>
+    <div class="bg-surface border border-outline-variant rounded-card p-6">
+      <div class="text-xs font-bold uppercase tracking-wider text-on-surface-muted">01 · Riadenie</div>
+      <div class="font-extrabold">Inverzné kyvadlo</div>
+      <p class="text-sm text-on-surface-muted">Klasický experiment stabilizácie — LQR vs MPC porovnanie.</p>
+    </div>
+    <input class="w-full h-11 px-4 rounded-control border border-outline bg-surface-container-lowest text-sm" value="Kalman filter — krok 3" aria-label="Názov experimentu">
+    <div class="rounded-card bg-warning-container text-on-warning-container p-4 text-sm"><b>Upozornenie.</b> Tento dataset je verejný.</div>
+  </div>
+  <script>
+    document.getElementById('toggle').onclick = () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    };
+  </script>
+</body>
+</html>
