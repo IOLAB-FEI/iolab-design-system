@@ -14,7 +14,7 @@ export default createVuetify(iolabVuetify);
 ```
 
 - `vuetify.js` obsahuje témy `light` a `dark` a `defaults`. Nemá žiadne importy.
-- `vuetify.css` rieši, čo sa z JS nedá: písmo (`--v-font-body`), 6px na tlačidlách a poliach, focus obrys, kontrast obrysu polí.
+- `vuetify.css` rieši, čo sa z JS nedá: písmo (`--v-font-body`), 6px na tlačidlách a poliach, okrúhle ikonové tlačidlá, focus obrys, kontrast obrysu polí a tlačidiel, farbu oddeľovačov (`v-divider`).
 - Tlmený text: `text-medium-emphasis`. Cyan text alebo ikona na svetlom: `text-tertiary-text`, nikdy `color="tertiary"`.
 - `surface-variant` / `on-surface-variant` sú vo Vuetify invertovaná plocha (tooltip, snackbar), preto sa tlmený text v tokenoch volá `on-surface-muted`.
 

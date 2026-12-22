@@ -24,6 +24,9 @@ Stav k 22. 12. 2026. Kontrasty sú podľa WCAG 2: text 4,5:1, obrysy ovládacíc
 - Trieda `text-caption` vo Vuetify 4 neexistuje.
 - Config importoval `vue-i18n` a `./i18n`, mimo pôvodnej appky by nefungoval.
 - Podnadpis karty bol stlmený dvakrát.
+- `v-divider` sa kreslil farbou textu: téma má `border-opacity: 1` a Vuetify 4.4.1 ho používa ako priehľadnosť oddeľovača, ktorý nemá vlastnú farbu. Teraz `outline-variant`; `color` na oddeľovači platí ďalej.
+- Obrys `outlined` tlačidla mal farbu textu namiesto `outline` (ako `.io-btn--outlined`). Platí pre `primary` a tlačidlá v `v-btn-toggle`; iné farby (napr. `error`) si obrys nechávajú.
+- Ikonové tlačidlá boli 6px štvorce namiesto kruhu (ako `.io-btn--icon`). Explicitné `rounded` platí ďalej, šípky vo `v-number-input` sa nemenia.
 
 ### Logo
 

@@ -43,6 +43,7 @@ const App = {
           <v-btn color="tertiary">Tertiary</v-btn>
           <v-btn color="error">Vymazať</v-btn>
           <v-btn disabled>Disabled</v-btn>
+          <v-btn icon variant="outlined" aria-label="Nastavenia">⚙</v-btn>
         </div>
         <div class="d-flex flex-wrap ga-2 mb-4">
           <v-chip v-for="r in roles" :key="r" :color="r">{{ r }}</v-chip>
@@ -53,6 +54,7 @@ const App = {
             <v-card-title>Inverzné kyvadlo</v-card-title>
           </v-card-item>
           <v-card-text class="text-medium-emphasis">Klasický experiment stabilizácie — LQR vs MPC porovnanie.</v-card-text>
+          <v-divider />
           <v-card-actions><v-btn>Spustiť</v-btn><v-btn variant="text">Detail</v-btn></v-card-actions>
         </v-card>
         <v-text-field v-model="name" label="Názov experimentu" />
