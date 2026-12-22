@@ -38,6 +38,7 @@ Opravené:
 - `success`, `info` a `warning` v štítkoch publikácií a prác sú čitateľné.
 - Pätička a lightbox prepínajú celú tmavú sadu cez `data-theme="dark"`, bez samostatných `*-dark` premenných.
 - Karty 12px → 8px, viditeľný focus, animácia rešpektuje `prefers-reduced-motion`.
+- Admin (`/admin`): prihlásenie, lišta, náhľad obsahu a pole slugu berú farby z tokenov. Samotné rozhranie Decap CMS má vlastné farby, tie sa nastaviť nedajú.
 
 ## Rozhodol používateľ
 
@@ -48,13 +49,12 @@ Opravené:
 1. **Názov.** Manuál píše „IoLab“, web a artefakt „IOLab“.
 2. **Rádius kariet.** Systém má 8px, web mal 12px. Zmena je jeden riadok: `--io-radius-card`.
 3. **Tmavá téma webu.** Web ju nemá. Tokeny sú pripravené, treba skontrolovať obrázky a biele podklady.
-4. **Admin webu** (`/admin`) má starú modro-žltú značku.
-5. **Drobný text na webe.** Približne 60 miest má 9 až 11px, systém má minimum 12px.
-6. **Horizontálne logo** v `logo.html` je totožné so základným, „ikona vedľa textu“ nikdy nevznikla.
-7. **Podklady loga** (krémová `#f5f1e8`) nie sú farby systému (`#efeeeb`).
-8. **Google Fonts.** Web posiela IP návštevníkov Googlu. Bezpečnejšie je hostovať DM Sans u seba.
-9. **Nepoužité komponenty webu** `ProjectCard`, `FeatureCard`, `ThesisCard`, `ProjectListItem`: prvé tri majú starú paletu. Zmazať?
-10. **`open-modelica-app`** treba prepnúť na adaptér, postup je v `adapters/README.md`.
+4. **Drobný text na webe.** Približne 60 miest má 9 až 11px, systém má minimum 12px.
+5. **Horizontálne logo** v `logo.html` je totožné so základným, „ikona vedľa textu“ nikdy nevznikla.
+6. **Podklady loga** (krémová `#f5f1e8`) nie sú farby systému (`#efeeeb`).
+7. **Google Fonts.** Web posiela IP návštevníkov Googlu. Bezpečnejšie je hostovať DM Sans u seba.
+8. **Nepoužité komponenty webu** `ProjectCard`, `FeatureCard`, `ThesisCard`, `ProjectListItem`: prvé tri majú starú paletu. Zmazať?
+9. **`open-modelica-app`** treba prepnúť na adaptér, postup je v `adapters/README.md`.
 
 ## Rozhodnuté bez pýtania
 
