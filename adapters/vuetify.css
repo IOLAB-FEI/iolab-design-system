@@ -16,6 +16,18 @@
 
 .v-btn.text-uppercase { letter-spacing: 0.05em; }
 
+/* As .io-btn--icon and .io-btn--outlined. Another `color` or `rounded` still applies;
+   the number input's step buttons sit inside the field and keep its corners. */
+.v-btn.v-btn--icon.rounded-md:not(.v-number-input__control > *) { border-radius: 50%; }
+.v-btn--variant-outlined.text-primary,
+.v-btn-group > .v-btn--variant-outlined { border-color: rgb(var(--v-theme-outline)); }
+
+/* Vuetify draws a divider in the inherited text colour, at the theme's border-opacity (1 here).
+   One with `color` keeps that colour. */
+.v-divider:not([class*="text-"], [style*="color"]) {
+  border-color: rgb(var(--v-theme-outline-variant));
+}
+
 /* Vuetify only tints a focused button by 12 %. */
 .v-btn:focus-visible {
   outline: 2px solid rgb(var(--v-theme-primary));
